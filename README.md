@@ -1,10 +1,10 @@
-# 🔮 Customer Churn Prediction System
+# Customer Churn Prediction System
 ### Assessment 4 – Artificial Intelligence and Machine Learning
 **Company:** Digitivity Solutions
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 This project builds a complete **Customer Churn Prediction System** using the Telco Customer Churn dataset (IBM/Kaggle). It identifies customers likely to cancel their service and provides actionable business recommendations to retain them.
 
@@ -12,7 +12,7 @@ This project builds a complete **Customer Churn Prediction System** using the Te
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 churn_assessment/
@@ -37,7 +37,7 @@ churn_assessment/
 
 ---
 
-## 🛠️ Setup & Installation
+## Setup & Installation
 
 ### Prerequisites
 - Python 3.8+
@@ -56,7 +56,7 @@ Then run all cells from top to bottom (Kernel → Restart & Run All).
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 **Source:** Telco Customer Churn — IBM Sample Dataset (Kaggle)  
 **Link:** https://www.kaggle.com/datasets/blastchar/telco-customer-churn  
@@ -72,38 +72,44 @@ Then run all cells from top to bottom (Kernel → Restart & Run All).
 
 ---
 
-## 🤖 Models Used
+## Models Used
 
 | Model | Purpose |
 |-------|---------|
 | Logistic Regression | Baseline — simple & explainable |
 | Random Forest | Ensemble — handles complex patterns |
-| XGBoost | Gradient boosting — highest accuracy |
+| XGBoost | Gradient boosting — strong on imbalanced classes |
 
 ---
 
-## ✨ Unique Features
+## Unique Features
 
-1. **🎯 Churn Risk Scoring (0–100%)** — Risk tier: Low / Medium / High
-2. **📋 Smart Rule Engine** — IF/ELSE logic with business recommendations
-3. **🔍 SHAP Explainability** — Why does the model predict churn?
-4. **🖥️ Interactive Predictor** — Input any customer → get instant prediction
-
----
-
-## 📈 Results Summary
-
-| Model | Accuracy | F1 Score | ROC-AUC |
-|-------|----------|----------|---------|
-| Logistic Regression | ~80% | ~0.61 | ~0.85 |
-| Random Forest | ~82% | ~0.63 | ~0.87 |
-| **XGBoost** | **~84%** | **~0.66** | **~0.89** |
-
-> XGBoost is the recommended model for production deployment.
+1. **Churn Risk Scoring (0–100%)** — Risk tier: Low / Medium / High
+2. **Smart Rule Engine** — IF/ELSE logic with business recommendations
+3. **SHAP Explainability** — Why does the model predict churn?
+4. **Interactive Predictor** — Input any customer → get instant prediction
 
 ---
 
-## 👤 Author
-**[Your Name]**  
+## Results Summary
+
+The following results were obtained after training on an 80/20 train-test split with `random_state=42` and `stratify=y`. All features were scaled using `StandardScaler`.
+
+| Model | Accuracy | F1 Score | Precision | Recall | ROC-AUC | Cross-Val (5-fold) |
+|-------|----------|----------|-----------|--------|---------|-------------------|
+| Logistic Regression | 74.17% | 0.6200 | 0.5086 | 0.7941 | **0.8465** | 0.7532 |
+| **Random Forest** | **76.86%** | **0.6304** | **0.5472** | **0.7433** | 0.8425 | **0.7742** |
+| XGBoost | 76.30% | 0.6187 | 0.5398 | 0.7246 | 0.8376 | 0.7625 |
+
+**Key observations:**
+- **Random Forest** achieves the best overall Accuracy (76.86%), F1 Score (0.6304), and Cross-Validation score (0.7742)
+- **Logistic Regression** leads on ROC-AUC (0.8465) and Recall (0.7941), making it strongest at catching actual churners
+- **XGBoost** performs competitively but does not rank first on any single metric in this run
+- High Recall on Logistic Regression (0.79) means it misses fewer real churn cases — important for retention campaigns
+
+---
+
+## Author
+**[Nekilesh_M_2303717674421029]**  
 Assessment 4 — AI & Machine Learning  
 Digitivity Solutions Selection Assessment
